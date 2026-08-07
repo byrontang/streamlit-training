@@ -67,3 +67,15 @@ if cola:
 st.header('Day 14: Streamlit Components')
 st.markdown('Components are third-party Python modules that extend what\'s possible with Streamlit. There are several dozens of custom Streamlit components featured on Streamlit\'s [website](https://streamlit.io/components).')
 
+st.header('Day 18: st.file_uploader')
+st.write('Input CSV')
+
+upload_file = st.file_uploader("Choose a file")
+if upload_file is not None:
+    df = pd.read_csv(upload_file)
+    st.subheader('DataFrame')
+    st.write(df)
+    st.subheader('Descriptive Statistics')
+    st.write(df.describe())
+else:
+    st.info('Upload a CSV file')
